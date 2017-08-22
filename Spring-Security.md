@@ -9,6 +9,16 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 
 ## 2. 학습해 볼 것
 - 학습자료가 부트가 대다수인데 스프링 mvc 프로젝트에선 어떻게 의존성을 추가하고 config관련된 부분은 어디서 해야하고 그 이유는 무엇인지?
+- HttpSecurity config에 whitelist방식이 있고 blacklist형식이 있다. 빡빡하게 하려면 열고싶은것만 열고 나머진 막는 형태, 반대가 좀 느슨한 편. 중요한건 url을 잘 정리해야 하는 것.
+```java
+@Override
+     protected void configure(HttpSecurity http) throws Exception {
+         http.csrf().disable(); //csrf에 대해 학습
+         http.httpBasic(); //이것도 마찬가지
+         http.authorizeRequests()
+            .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER") //user권한 없는 애는 접근할 수 없다. POST를 가능해야함 가입해야 되니까? 이런식으로 롤을 url과 method별로 구분지을 수 있음.
+            .anyRequest().permitAll(); //나머진 열어주는건가?
+```
 
 ## 3. 프로젝트에 추가할 Security 기술
 - admin 계정 추가 및 권한 설정하여 서비스를 관리하도록 
