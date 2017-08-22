@@ -10,16 +10,37 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 # 2. 학습해 볼 것
 - 학습자료가 부트가 대다수인데 스프링 mvc 프로젝트에선 어떻게 의존성을 추가하고 config관련된 부분은 어디서 해야하고 그 이유는 무엇인지?
 
-# 3. 프로젝트에 추가할 기술
+# 3. 프로젝트에 추가할 Security 기술
 - admin 계정 추가 및 권한 설정하여 서비스를 관리하도록 
 - 네아로로 로그인한 유저에 대한 권한 처리
 - password저장은 bcrypt를 이용한 hashing
+- Spring social? 을 통해 OAuth 2.0 토큰을 받아와 구현
 
 # 4. Security 외적으로 적용해 볼 것
 - JPA에서 제공하는 기능을 활용하여 DAO를 구현
 - validator 를 활용한 검증 -> @NotBlank, @Size .. etc
-
+- dto가 활용되는 도메인에 맞춰 하나만 사용하고 필요한 데이터의 종류(create, update, select..)는 이너클래스로 구분지어 동작하는 형태로 변경
+훨씬 가독성이 좋아지고 불필요한 데이터는 클라이언트로 넘어가지 않아 dto를 쓰는 이유가 명확해 질 수 있음.
+```java
+@Autowired
+    public ProductDao(DataSource dataSource) {
+        this.jdbc = new NamedParameterJdbcTemplate(dataSource);
+        this.productDtoRowMapper = BeanPropertyRowMapper.newInstance(ProductDto.class);
+        this.productDetailsDtoRowMapper = BeanPropertyRowMapper.newInstance(ProductDetailsDto.class);
+        this.productReserveDtoRowMapper = BeanPropertyRowMapper.newInstance(ProductReserveDto.class);
+        this.productPriceInfoDtoRowMapper = BeanPropertyRowMapper.newInstance(ProductPriceInfoDto.class);
+    }
+// 이 코드를 
+//ProductDto.Create
+//ProductDto.DetailSelect
+//와 같이 이너클래스로 작성하면 dto클래스는 요청 하나에 맞춰서 늘어날 일도 없고(패키지 관리 측면에서 깔끔?), 이너클래스명을 통해 어떤 데이터를 담는지더 명확히 할 수 있다.  
+```
+- 모델 멥퍼를 활용해보기
+- Http status code를 좀 더 명확히 사용하기. 
+delete같은경우 ok가 아니라 204 No Content 가 나가는게 맞다. 이런식으로 명확한 code 활용
 # 5. 참고 자료
+### List of HTTP status code
+https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
 
 ### 모델 멥퍼 : 리스폰스로 들어온 데이터를 클래스 타입의 인스턴스로 옮겨주는 역할을 수행해 줌
 https://mvnrepository.com/artifact/org.modelmapper/modelmapper/0.7.5
