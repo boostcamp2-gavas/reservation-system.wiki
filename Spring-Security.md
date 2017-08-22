@@ -16,7 +16,9 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
          http.csrf().disable(); //csrf에 대해 학습
          http.httpBasic(); //이것도 마찬가지
          http.authorizeRequests()
-            .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER") //user권한 없는 애는 접근할 수 없다. POST를 가능해야함 가입해야 되니까? 이런식으로 롤을 url과 method별로 구분지을 수 있음.
+            .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER") 
+//user권한 없는 애는 접근할 수 없다. POST를 가능해야함 가입해야 되니까? 
+//이런식으로 롤을 url과 method별로 구분지을 수 있음.
             .anyRequest().permitAll(); //나머진 열어주는건가?
 ```
 
