@@ -14,7 +14,7 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 - admin 계정 추가 및 권한 설정하여 서비스를 관리하도록 
 - 네아로로 로그인한 유저에 대한 권한 처리
 - password저장은 bcrypt를 이용한 hashing
-- Spring social? 을 통해 OAuth 2.0 토큰을 받아와 구현
+- Spring social? 을 통해 OAuth 2.0 토큰을 받아와 핸들링 하는 형태로 구현
 
 ## 4. Security 외적으로 적용해 볼 것
 - JPA에서 제공하는 기능을 활용하여 DAO를 구현
