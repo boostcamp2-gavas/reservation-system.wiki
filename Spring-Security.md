@@ -13,7 +13,8 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 ```java
 @Override
      protected void configure(HttpSecurity http) throws Exception {
-         http.csrf().disable(); //csrf에 대해 학습
+         http.csrf().disable(); 
+//security가 요청에 포함된 csrf토큰에 대한 검증을 하는 기능인데 확실히 잘 모르겠음. csrf에 대해 학습
          http.httpBasic(); //인증 방식인데 이것도 마찬가지로 학습
          http.authorizeRequests()
             .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER") 
