@@ -51,6 +51,16 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 //와 같이 이너클래스로 작성하면 dto클래스는 요청 하나에 맞춰서 늘어날 일도 없고(패키지 관리 측면에서 깔끔?), 이너클래스명을 통해 어떤 데이터를 담는지 더 명확히 할 수 있다.  
 ```
 - 모델 멥퍼를 활용해보기
+* ModelMapper Dependency
+```xml
+<dependency>
+    <groupId>org.modelmapper</groupId>
+    <artifactId>modelmapper</artifactId>
+    <version>1.1.0</version>
+</dependency>
+```
+
+* 
 - Http status code를 좀 더 명확히 사용하기. 
 delete같은경우 ok가 아니라 204 No Content 가 나가는게 맞다. 이런식으로 명확한 code 활용
 ## 5. 참고 자료
