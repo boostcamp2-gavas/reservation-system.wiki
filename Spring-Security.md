@@ -57,6 +57,9 @@ delete같은경우 ok가 아니라 204 No Content 가 나가는게 맞다. 이�
 ### List of HTTP status code
 https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
 
+### Spring security filter chain
+https://docs.spring.io/spring-security/site/docs/3.0.x/reference/security-filter-chain.html
+
 ### 모델 멥퍼 : 리스폰스로 들어온 데이터를 클래스 타입의 인스턴스로 옮겨주는 역할을 수행해 줌
 https://mvnrepository.com/artifact/org.modelmapper/modelmapper/0.7.5
 
@@ -71,3 +74,5 @@ https://codahale.com/how-to-safely-store-a-password/
 
 ### 백기선님의 spring security 적용
 https://www.youtube.com/watch?v=AiDjJzMXWmM
+
+
