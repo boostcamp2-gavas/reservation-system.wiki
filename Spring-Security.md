@@ -14,7 +14,7 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 @Override
      protected void configure(HttpSecurity http) throws Exception {
          http.csrf().disable(); //csrf에 대해 학습
-         http.httpBasic(); //이것도 마찬가지
+         http.httpBasic(); //인증 방식인데 이것도 마찬가지로 학습
          http.authorizeRequests()
             .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER") 
 //user권한 없는 애는 접근할 수 없다. POST를 가능해야함 가입해야 되니까? 
