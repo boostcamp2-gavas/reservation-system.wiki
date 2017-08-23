@@ -1,6 +1,6 @@
 ## 0. 발표 시나리오
- 1. Why Spring Security
- 2. Authentication vs Authorization
+ 1. Authentication vs Authorization
+ 2. Why Spring Security
  3. Adapt Authorization 
     - @RequestMapping("/admin/category")
     - WhiteList 식 Page 관리
