@@ -9,11 +9,12 @@
  5. Q&A
 ### 0.1 구현 컨셉
  1. 루트("/")부터 인터셉터에서 어떤 어노테이션을 요구하고 해당하는 권한이 있는지 검사
- 2. @Admin, @User, @Guest 3단계 정도의 권한을 부여
- 3. 권한 검사 후 해당 페이지 혹은 exception 를 던지고 @ExceptionHandler로 해당 exception 받아 ResponseEntity<ErrorResponseDto> 리턴
+ 2. 컨트롤러 별로 @Secured("Admin") @Secured("User") @Secured("Guest") 정도의 권한 관리
+ 3. 권한 검사 후 해당 페이지 혹은 exception 를 던지고 @ExceptionHandler로 해당 exception 받아 ResponseEntity<ErrorResponseDto> 리턴  
+이 부분은 
 ### 0.2 구현 해야 할 것들
- 1. custom annotaions
- 2. 401 에러를 떨구는 exception 
+ 1. custom annotaions(@Seucred 어노테이션 사용 위한 설정, 권한 추가를 reservation db user 테이블의 admin flag 활용)
+ 2. 401 에러를 떨구는 exception, 204 no content도 
  3. userDetails 확장, service, authority 정의 등.. 
 
 ## 1. 일정 계획
@@ -28,9 +29,11 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 ## 2. 학습해 볼 것
 - Spring Security가 어느 시점에서 검사를 하는지에 대해 학습
    - 예를 들면 어느 시점에 검사를 하고, 어느 필터에 위임되어 있고.. 와 같은 아키텍쳐적인 개념을 잡을 필요가 있음
-- 학습자료가 부트가 대다수인데 스프링 mvc 프로젝트에선 어떻게 의존성을 추가하고 config관련된 부분은 어디서 해야하고 그 이유는 무엇인지?
+   - SecurityFilterChain이 추가되어 proxy 되는 개념인데 이것을 이해하고 발표 시 명확히 설명 할 수 있어야 할듯 함
+- 학습자료가 부트가 대다수인데 스프링 mvc 프로젝트에선 어떻게 의존성을 추가하고 config관련된 부분은 어디서 해야하고 그 이유는 무엇인지?   
 ~~ api문서를 통해 해결 함
 - HttpSecurity config에 whitelist방식이 있고 blacklist형식이 있다. 빡빡하게 하려면 열고싶은것만 열고 나머진 막는 형태, 반대가 좀 느슨한 편. 중요한건 url을 잘 정리해야 하는 것.
+~~ 어노테이션으로 모든 컨트롤러에 권한 별 접근을 열어주는 형태로 구현 확정
 ```java
 @Override
      protected void configure(HttpSecurity http) throws Exception {
@@ -114,3 +117,6 @@ https://brunch.co.kr/@sbcoba/11
 
 ### How to use @Secured Annotation in Spring Security
 https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#enableglobalmethodsecurity
+
+### Spring Security Spring camp 발표 자료 (filter 관련 정보 활용하면 좋을 듯, 부록에 있음)
+https://www.slideshare.net/sbcoba/spring-camp-27140402
