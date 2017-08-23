@@ -17,6 +17,48 @@
  2. 401 에러를 떨구는 exception, 204 no content도 
  3. userDetails 확장, service, authority 정의 등.. 
 
+### 0.3 Page ROLE 확인을 위한 **@Secured** 사용
+1. `WebSecurityConfigurerAdapter` Class를 확장한 Config Class에서 권한 검사를 하는 방법
+    - `/accounts/**` URI pattern중 **`GET`** Method에 해당하는 요청에 대해서 **`ROLE_USER`** 권한이 있는경우에만 접근가능하고 나머지 요청에 대해서는 권한이 필요없다.
+
+```java
+@Configuration
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+     @Override
+     protected void configure(HttpSecurity http) throws Exception {
+         http.authorizeRequests()
+            .antMatchers(HttpMethod.GET, "/accounts/**").hasRole("USER")
+            .anyRequest().permitAll();
+     }
+}
+```
+
+2. `EnableGlobalMethodSecurity` Annotation을 사용해서 각 Method 혹은 Class에 필요한 권한을 설정하는 방법
+    - `@Configuration` 에 대한 파일에 **`@EnableGlobalMethodSecurity(securedEnabled = true)`** 어노테이션을 추가하고 권한 검사를 하려는 Method나 Class에 **`@Secured("ROLE_USER")`** 를 붙여서 사용할 수 있다.
+
+```java
+@EnableGlobalMethodSecurity(securedEnabled = true)
+public class MethodSecurityConfig {
+// ...
+}
+```
+
+```java
+@GetMapping("/accounts")
+@Secured("ROLE_USER")
+public ResponseEntity getAccounts(Pageable pageable) {
+    Page<Account> page = repository.findAll(pageable);
+    List<AccountDto.Response> content = page.getContent().parallelStream()
+            .map(account -> modelMapper.map(account, AccountDto.Response.class))
+            .collect(Collectors.toList());
+
+    PageImpl<AccountDto.Response> result = new PageImpl<>(content, pageable, page.getTotalElements());
+    return new ResponseEntity<>(result, HttpStatus.OK);
+}
+```
+- 만약 여러가지 권한 검사가 필요한 경우 `@Secured({"ROLE_USER","ROLE_ADMIN"})` 과 같이 명시 할 수 있다.
+
+
 ## 1. 일정 계획
 Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 
