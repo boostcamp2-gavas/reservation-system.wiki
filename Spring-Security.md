@@ -1,3 +1,12 @@
+## 0. 발표 시나리오
+ - Why Spring Security
+ - Authentication vs Authorization
+ - Adapt Authorization 
+@RequestMapping("/admin/category")
+WhiteList 식 Page 관리
+ - 결론
+ - Q&A
+ 
 ## 1. 일정 계획
 Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 
