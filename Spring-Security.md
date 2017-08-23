@@ -4,6 +4,7 @@
  3. Adapt Authorization 
     - @RequestMapping("/admin/category")
     - WhiteList 식 Page 관리
+    - config.class에 url에 권한관련을 모아놓는 것이 아닌 어노테이션으로 컨트롤러에 권한을 표현하는 형태
  4. 결론
  5. Q&A
  
@@ -35,6 +36,8 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 ```
 
 ## 3. 프로젝트에 추가할 Security 기술
+- 심화주제 프로젝트의 핵심 포인트  
+인증과 권한에 대한 높은 이해를 통한 Spring security 적용  
 - admin 계정 추가 및 권한 설정하여 서비스를 관리하도록 
 - 네아로로 로그인한 유저에 대한 권한 처리
 - password저장은 bcrypt를 이용한 hashing
@@ -73,6 +76,9 @@ Spring security 관련 자료 및 동영상을 학습중에 있습니다.
 - Http status code를 좀 더 명확히 사용하기. 
 delete같은경우 ok가 아니라 204 No Content 가 나가는게 맞다. 이런식으로 명확한 code 활용
 ## 5. 참고 자료
+### Spring Security 관련 블로그
+http://springmvc.egloos.com/category/Spring%20Security
+
 ### List of HTTP status code
 https://en.wikipedia.org/wiki/List_of_HTTP_status_codes
 
@@ -93,5 +99,7 @@ https://codahale.com/how-to-safely-store-a-password/
 
 ### 백기선님의 spring security 적용
 https://www.youtube.com/watch?v=AiDjJzMXWmM
+
+
 
 
