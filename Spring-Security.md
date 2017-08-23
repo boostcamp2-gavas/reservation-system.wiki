@@ -112,4 +112,5 @@ https://www.youtube.com/watch?v=AiDjJzMXWmM
 ### Spring Security에 대한 이해
 https://brunch.co.kr/@sbcoba/11
 
-
+### How to use @Secured Annotation in Spring Security
+https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#enableglobalmethodsecurity
