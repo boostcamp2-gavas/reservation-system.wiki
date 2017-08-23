@@ -109,6 +109,7 @@ https://codahale.com/how-to-safely-store-a-password/
 ### 백기선님의 spring security 적용
 https://www.youtube.com/watch?v=AiDjJzMXWmM
 
-
+### Spring Security에 대한 이해
+https://brunch.co.kr/@sbcoba/11
 
 
