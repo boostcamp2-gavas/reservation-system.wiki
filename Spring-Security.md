@@ -165,3 +165,6 @@ https://www.slideshare.net/sbcoba/spring-camp-27140402
 
 ### Spring Boot & OAuth2 기반 소셜 댓글 시스템 개발하기 (Spring Security Oauth2 이해)
 http://haviyj.tistory.com/38
+
+### Spring Security LogoutFilter
+https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#jc-logout
