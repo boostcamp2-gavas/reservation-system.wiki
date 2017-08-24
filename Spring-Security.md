@@ -162,3 +162,6 @@ https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#e
 
 ### Spring Security Spring camp 발표 자료 (filter 관련 정보 활용하면 좋을 듯, 부록에 있음)
 https://www.slideshare.net/sbcoba/spring-camp-27140402
+
+### Spring Boot & OAuth2 기반 소셜 댓글 시스템 개발하기 (Spring Security Oauth2 이해)
+http://haviyj.tistory.com/38
