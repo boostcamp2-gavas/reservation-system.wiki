@@ -1,4 +1,7 @@
 **Ouath2 Developers Guide [원문](http://projects.spring.io/spring-security-oauth/docs/oauth2.html)** <br>
+
+** [번역본](http://chanwookpark.github.io/spring/oauth/2016/01/26/oauth2-spring-dev-guide/)
+
 ## Introduction
 
 `OAuth 2.0` 지원에 대한 사용자 가이드입니다. OAuth 1.0의 경우 모든 것이 다르므로 해당 사용자 가이드를 참조하십시오.
