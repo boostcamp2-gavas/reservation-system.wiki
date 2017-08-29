@@ -1,4 +1,4 @@
-## Spring Security Fiter Chain
+## Spring Security Filter Chain
 
 SpringSecurity를 적용하게 되면 기본적으로 Spring Securiy Filter들이 생성되고 모든 URL에 요청은 서블릿으로 리졸브 되기 전에 항상 이 필터체인들을 통과하게 된다. 따라서 각 필터들은 URL을 계속 감시하고 특정 URL이 들어올 경우 가로채어 요청을 먼저 처리하는 것이다.
 
