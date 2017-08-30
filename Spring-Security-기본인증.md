@@ -54,10 +54,9 @@ return this.getAuthenticationManager().authenticate(authRequest);
 - AuthenticationManager는 Interface이기 때문에 구현체인 ProviderManager의 Authentication이 실행된다.
 
 
-- hierarchy
-UsernamePasswordAuthenticationToken extends AbstractAuthenticationToken
-AbstractAuthenticationToken implements Authentication, CredentialsContainer
+- Authentication Class Hierarchy
 
+<img src="https://github.com/boostcamp2-gavas/reservation-system/tree/B_gavas/img/Authentication-class-diagram.png" alt="image" width="40%">
 
 ### 기본 인증 처리 과정
 `UsernamePasswordAuthenticationProcessingFilter` 는 `AbstractAuthenticationProcessingFilter` Class를 확장하는 Class이며, doFilter method 가 실행되면서 authentication정보를 가져오기 위해서 **attemptAuthentication** method를 호출한다. `AbstractAuthenticationProcessingFilter`의 attemptAuthentication method는 Abstract method이기 때문에 `UsernamePasswordAuthenticationProcessingFilter` 에서 구현체를 작성해 주어야 한다.
@@ -115,6 +114,10 @@ protected void successfulAuthentication(HttpServletRequest request, HttpServletR
     this.successHandler.onAuthenticationSuccess(request, response, authResult);
 }
 ```
+
+### 기본 로그인 인증 필터와 OAuth2 인증 필터 Class Diagram
+<img src="https://github.com/boostcamp2-gavas/reservation-system/tree/B_gavas/img/processingFilter-class-diagram.png" alt="image" width="75%">
+
 
 ### 참고 URL
 - https://www.slideshare.net/madvirus/ss-36809454
