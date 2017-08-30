@@ -9,7 +9,7 @@
  5. Q&A
 ### 0.1 구현 컨셉
  1. 루트("/")부터 인터셉터에서 어떤 어노테이션을 요구하고 해당하는 권한이 있는지 검사
- 2. 컨트롤러 별로 @Secured("Admin") @Secured("User") @Secured("Guest") 정도의 권한 관리
+ 2. 컨트롤러 별로 @Secured({"ROLE_ADMIN", "ROLE_USER", "ROLE_GUEST"})정도의 권한 관리
  3. 권한 검사 후 해당 페이지 혹은 exception 를 던지고 @ExceptionHandler로 해당 exception 받아 ResponseEntity<ErrorResponseDto> 리턴  
 이 부분은 
 ### 0.2 구현 해야 할 것들
