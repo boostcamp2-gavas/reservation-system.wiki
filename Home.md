@@ -5,10 +5,12 @@
 ---
 ### 심화주제인 Spring Security를 학습하고 적용해보며 나온 산출물을 기록한 페이지들로 이뤄져 있습니다
  ### [Oauth2 Developers Guide 번역](https://github.com/boostcamp2-gavas/reservation-system/wiki/Oauth2-Developers-Guide-%EB%B2%88%EC%97%AD)
-     - OAuth2에 대해 알고 사용하기 위해 레퍼런스를 번역한 페이지
+> OAuth2에 대해 알고 사용하기 위해 레퍼런스를 번역한 페이지
  ### [Spring Security](https://github.com/boostcamp2-gavas/reservation-system/wiki/Spring-Security)  
-     - 학습 방향과 적용 할 사항들을 정리한 페이지
+> 학습 방향과 적용 할 사항들을 정리한 페이지
  ### [Spring Security Filter Chain](https://github.com/boostcamp2-gavas/reservation-system/wiki/Spring-Security-Fliter-Chain)
-     - 필터체인의 흐름을 학습하고 정리한 페이지
+> 필터체인의 흐름을 학습하고 정리한 페이지
  ### [Spring Security 실행흐름 Example](https://github.com/boostcamp2-gavas/reservation-system/wiki/Spring-Security-%EC%8B%A4%ED%96%89%ED%9D%90%EB%A6%84-Example)
-     - 스프링 시큐리티를 적용하기 위한 기본적인 흐름을 정리한 페이지
+> 스프링 시큐리티를 적용하기 위한 기본적인 흐름을 정리한 페이지
+ ### [Spring Security 기본 인증과정](https://github.com/boostcamp2-gavas/reservation-system/wiki/Spring-Security-%EA%B8%B0%EB%B3%B8%EC%9D%B8%EC%A6%9D)
+> 스프링 시큐리티 기본인증 개념 및 method 레벨의 인증과정
