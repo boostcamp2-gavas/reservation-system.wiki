@@ -121,4 +121,3 @@ protected void successfulAuthentication(HttpServletRequest request, HttpServletR
 
 ### 참고 URL
 - https://www.slideshare.net/madvirus/ss-36809454
-- http://preludeb.egloos.com/v/4738521
