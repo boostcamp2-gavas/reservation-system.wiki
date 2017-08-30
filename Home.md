@@ -14,5 +14,5 @@
 > 스프링 시큐리티를 적용하기 위한 기본적인 흐름을 정리한 페이지
  ### [Spring Security 기본 인증과정](https://github.com/boostcamp2-gavas/reservation-system/wiki/Spring-Security-%EA%B8%B0%EB%B3%B8%EC%9D%B8%EC%A6%9D)
 > 스프링 시큐리티 기본인증 개념 및 method 레벨의 인증과정
-###[필터 체이닝을 위한 DelegatingFilterChain 등록 및 FilterChainProxy의 필터 체이닝](https://github.com/boostcamp2-gavas/reservation-system/wiki/DelegatingFilterChain,-FilterChainProxy)
+ ### [필터 체이닝을 위한 DelegatingFilterChain 등록 및 FilterChainProxy의 필터 체이닝](https://github.com/boostcamp2-gavas/reservation-system/wiki/DelegatingFilterChain,-FilterChainProxy)
 > 필터 체이닝을 위한 DelegatingFilterChain 등록 및 FilterChainProxy의 필터 체이닝
