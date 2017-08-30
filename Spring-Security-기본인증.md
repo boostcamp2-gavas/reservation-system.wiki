@@ -1,10 +1,5 @@
 ## Spring Security 기본 인증
 
-### URL
-- https://www.slideshare.net/madvirus/ss-36809454
-- http://preludeb.egloos.com/v/4738521
-
-
 ### 보안관련 3요소
 1. Principal (접근 주체)
 - 보호된 대상에 접근하는 사용자
@@ -65,9 +60,7 @@ AbstractAuthenticationToken implements Authentication, CredentialsContainer
 
 
 ### 기본 인증 처리 과정
-`UsernamePasswordAuthenticationProcessingFilter` 
-
-AbstractAuthenticationProcessingFilter Class의 doFilter method
+`UsernamePasswordAuthenticationProcessingFilter` 는 `AbstractAuthenticationProcessingFilter` Class를 확장하는 Class이며, doFilter method 가 실행되면서 authentication정보를 가져오기 위해서 **attemptAuthentication** method를 호출한다. `AbstractAuthenticationProcessingFilter`의 attemptAuthentication method는 Abstract method이기 때문에 `UsernamePasswordAuthenticationProcessingFilter` 에서 구현체를 작성해 주어야 한다.
 ```java
 public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain) throws IOException, ServletException {
     HttpServletRequest request = (HttpServletRequest)req;
@@ -105,6 +98,8 @@ public void doFilter(ServletRequest req, ServletResponse res, FilterChain chain)
 }
 ```
 
+- 인증이 완료된 후 successfulAuthentication method가 호출되며 해당 부분에서는 Authentication정보를 SecurityContext에 저장하고 SuccessHandler의 onAuthenticationSuccess함수를 호출한다.
+
 ```java
 protected void successfulAuthentication(HttpServletRequest request, HttpServletResponse response, FilterChain chain, Authentication authResult) throws IOException, ServletException {
     if (this.logger.isDebugEnabled()) {
@@ -120,3 +115,7 @@ protected void successfulAuthentication(HttpServletRequest request, HttpServletR
     this.successHandler.onAuthenticationSuccess(request, response, authResult);
 }
 ```
+
+### 참고 URL
+- https://www.slideshare.net/madvirus/ss-36809454
+- http://preludeb.egloos.com/v/4738521
