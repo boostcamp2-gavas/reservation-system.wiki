@@ -24,4 +24,4 @@ private void insertSpringSecurityFilterChain(ServletContext servletContext) {
         this.registerFilter(servletContext, true, filterName, springSecurityFilterChain);
     }
 ``` 
-AbstractSecurityWebApplicationInitializer 클래스를 보면 위의 코드와 같이 DelegatingFilterProxy 객체를 생성하고 해당 인스턴스는 빈으로 등록된 SpringSecurityFilterChain을 로딩하여 FilterChainProxy에게 역하을 위임시킨다.
+AbstractSecurityWebApplicationInitializer 클래스를 보면 위의 코드와 같이 DelegatingFilterProxy 객체를 생성하는 부분이 존재하고 해당 인스턴스는 빈으로 등록된 SpringSecurityFilterChain을 로딩하여 FilterChainProxy에게 필터 체이닝 역할을 위임시킨다.
