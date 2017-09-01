@@ -2,9 +2,7 @@
 ---
 ## Boostcamp 2기 WEB과정 
 ## B_GAVAS(각자바스)조의 WIKI 페이지 입니다
----
-### 발표자료 다운로드 링크
- ### [각자바스 스프링시큐리티 발표자료](https://github.com/boostcamp2-gavas/reservation-system/raw/B_gavas/docs/Spring%20Security_%EA%B0%81%EC%9E%90%EB%B0%94%EC%8A%A4_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C.pptx)
+## [각자바스 스프링시큐리티 발표자료](https://github.com/boostcamp2-gavas/reservation-system/raw/B_gavas/docs/Spring%20Security_%EA%B0%81%EC%9E%90%EB%B0%94%EC%8A%A4_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C.pptx)
 ---
 ### 심화주제인 Spring Security를 학습하고 적용해보며 나온 산출물을 기록한 페이지들로 이뤄져 있습니다
  ### [Oauth2 Developers Guide 번역](https://github.com/boostcamp2-gavas/reservation-system/wiki/Oauth2-Developers-Guide-%EB%B2%88%EC%97%AD)
